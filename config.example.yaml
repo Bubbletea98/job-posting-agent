@@ -1,0 +1,68 @@
+# ============================================================
+# Job Posting Agent - Configuration
+# ============================================================
+# Copy this file to config.yaml and customize for your needs:
+#   cp config.example.yaml config.yaml
+
+# --- Search Settings ---
+search:
+  # Keywords to search for (used in SerpAPI Google Jobs queries)
+  keywords:
+    - "software engineer"
+    - "machine learning engineer"
+    - "data scientist"
+    # Add more keywords relevant to your job search
+
+  # Locations to search in
+  locations:
+    - "Canada"
+    # - "United States"
+    # - "Remote"
+
+  # Only show jobs posted within this window
+  # Options: "today", "3days", "week", "month"
+  date_posted: "3days"
+
+# --- Companies with ATS Public APIs (real-time, free) ---
+# These are scraped directly from public job board APIs (no SerpAPI quota used).
+# Add any company that uses Greenhouse or Ashby as their ATS.
+ats_companies:
+  # Greenhouse ATS - Find companies at: https://www.greenhouse.com/customers
+  greenhouse:
+    - stripe
+    - discord
+    - cloudflare
+    # - coinbase
+    # - figma
+    # - databricks
+    # - airbnb
+
+  # Ashby ATS - Find companies at: https://www.ashbyhq.com/customers
+  ashby:
+    - notion
+    - linear
+    # - ramp
+    # - supabase
+
+# --- Watched Companies (searched via SerpAPI) ---
+# Jobs from these companies will be highlighted in a separate "Watched" section
+# in your daily email. Use this for companies you're most interested in.
+watched_companies:
+  - Google
+  - Microsoft
+  - Meta
+  - Amazon
+  - Shopify
+  # Add more companies you want to track closely
+
+# --- Email Settings ---
+email:
+  sender: "your.email@gmail.com"
+  recipient: "your.email@gmail.com"
+  # Subject line prefix for the daily email
+  subject_prefix: "Daily Job Alert"
+
+# --- SerpAPI Settings ---
+serpapi:
+  # Max job results to fetch per query (higher = more API credits used)
+  max_results: 100

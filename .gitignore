@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.pyo
+.env
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.DS_Store
+
+# User config (contains personal email, API preferences)
+config.yaml
+
+# Runtime data
+data/

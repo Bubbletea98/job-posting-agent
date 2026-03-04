@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body style="margin:0; padding:0; background-color:#f4f4f7; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#f4f4f7; padding:24px 0;">
+    <tr>
+      <td align="center">
+        <table width="600" cellpadding="0" cellspacing="0" style="background-color:#ffffff; border-radius:8px; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,0.1);">
+
+          <!-- Header -->
+          <tr>
+            <td style="background-color:#1a1a2e; padding:24px 32px;">
+              <h1 style="margin:0; color:#ffffff; font-size:22px; font-weight:600;">Daily Job Alert</h1>
+              <p style="margin:6px 0 0; color:#a0a0b8; font-size:14px;">{{ today }} &middot; {{ total_count }} new posting{{ 's' if total_count != 1 }}</p>
+            </td>
+          </tr>
+
+          {% if watched_jobs %}
+          <!-- Watched Companies Section -->
+          <tr>
+            <td style="padding:24px 32px 8px;">
+              <h2 style="margin:0; font-size:16px; color:#1a1a2e; border-bottom:2px solid #4361ee; padding-bottom:8px;">
+                Watched Companies ({{ watched_jobs|length }})
+              </h2>
+            </td>
+          </tr>
+          {% for job in watched_jobs %}
+          <tr>
+            <td style="padding:8px 32px;">
+              <table width="100%" cellpadding="0" cellspacing="0" style="border-left:3px solid #4361ee; padding-left:12px;">
+                <tr>
+                  <td>
+                    <a href="{{ job.url }}" style="color:#1a1a2e; text-decoration:none; font-size:15px; font-weight:600;">{{ job.title }}</a>
+                    <br>
+                    <span style="color:#555; font-size:13px;">{{ job.company }}</span>
+                    <span style="color:#999; font-size:13px;">&middot; {{ job.location }}</span>
+                    {% if job.posted_date %}
+                    <span style="color:#999; font-size:12px;">&middot; {{ job.posted_date }}</span>
+                    {% endif %}
+                    <span style="color:#bbb; font-size:11px;">&middot; via {{ job.source }}</span>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          {% endfor %}
+          {% endif %}
+
+          {% if other_jobs %}
+          <!-- Other Companies Section -->
+          <tr>
+            <td style="padding:24px 32px 8px;">
+              <h2 style="margin:0; font-size:16px; color:#1a1a2e; border-bottom:2px solid #90be6d; padding-bottom:8px;">
+                Other Companies ({{ other_jobs|length }})
+              </h2>
+            </td>
+          </tr>
+          {% for job in other_jobs %}
+          <tr>
+            <td style="padding:8px 32px;">
+              <table width="100%" cellpadding="0" cellspacing="0" style="border-left:3px solid #90be6d; padding-left:12px;">
+                <tr>
+                  <td>
+                    <a href="{{ job.url }}" style="color:#1a1a2e; text-decoration:none; font-size:15px; font-weight:600;">{{ job.title }}</a>
+                    <br>
+                    <span style="color:#555; font-size:13px;">{{ job.company }}</span>
+                    <span style="color:#999; font-size:13px;">&middot; {{ job.location }}</span>
+                    {% if job.posted_date %}
+                    <span style="color:#999; font-size:12px;">&middot; {{ job.posted_date }}</span>
+                    {% endif %}
+                    <span style="color:#bbb; font-size:11px;">&middot; via {{ job.source }}</span>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          {% endfor %}
+          {% endif %}
+
+          {% if not watched_jobs and not other_jobs %}
+          <tr>
+            <td style="padding:32px; text-align:center; color:#999;">
+              No new jobs found today. Check back tomorrow!
+            </td>
+          </tr>
+          {% endif %}
+
+          <!-- Footer -->
+          <tr>
+            <td style="padding:24px 32px; border-top:1px solid #eee;">
+              <p style="margin:0; color:#999; font-size:12px; text-align:center;">
+                Job Posting Agent &middot; Automated daily digest
+              </p>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
