@@ -123,6 +123,57 @@ export GMAIL_APP_PASSWORD="your_app_password"
 python -m src.main
 ```
 
+## Example Output
+
+### Dry Run (Terminal)
+
+```
+$ python -m src.main --dry-run
+
+2026-03-05 09:00:01 [INFO] src.main: Config loaded
+2026-03-05 09:00:01 [INFO] src.fetchers.serpapi_fetcher: SerpAPI: searching '"agent" OR "ai agent" OR "data scientist"' in Canada
+2026-03-05 09:00:03 [INFO] src.fetchers.serpapi_fetcher: SerpAPI: found 18 jobs
+2026-03-05 09:00:03 [INFO] src.fetchers.greenhouse_fetcher: Greenhouse: fetching jobs from stripe
+2026-03-05 09:00:04 [INFO] src.fetchers.greenhouse_fetcher: Greenhouse: fetching jobs from discord
+...
+2026-03-05 09:00:08 [INFO] src.fetchers.ashby_fetcher: Ashby: found 2 jobs
+2026-03-05 09:00:08 [INFO] src.main: Total jobs fetched: 12
+
+============================================================
+WATCHED COMPANIES (5 jobs)
+============================================================
+  [Amazon] Machine Learning Engineer, ProServe - Vancouver, BC, Canada
+    https://amazon.jobs/en/jobs/12345
+  [Gitlab] Director of Product Management, AI Agents - Remote, Canada
+    https://boards.greenhouse.io/gitlab/jobs/67890
+  [Cohere] Forward Deployed Engineer, Agentic Platform - Toronto
+    https://jobs.ashbyhq.com/cohere/abcdef
+  ...
+
+============================================================
+OTHER COMPANIES (7 jobs)
+============================================================
+  [American Express] AI Engineer III - Agentic AI - Canada
+    https://example.com/jobs/11111
+  [Loblaw] Data Scientist - Brampton, ON, Canada
+    https://example.com/jobs/22222
+  ...
+
+2026-03-05 09:00:08 [INFO] src.main: Done!
+```
+
+### Email Digest
+
+The agent sends a styled HTML email with jobs split into two sections:
+
+**Watched Companies** — jobs from your priority companies, highlighted with a blue accent bar:
+
+![Watched Companies](docs/email_watched.png)
+
+**Other Companies** — all other matching jobs, shown with a green accent bar:
+
+![Other Companies](docs/email_other.png)
+
 ## Configuration Reference
 
 | Option | Description | Default |
